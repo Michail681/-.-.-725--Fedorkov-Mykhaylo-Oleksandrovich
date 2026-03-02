@@ -1,0 +1,54 @@
+#include <iostream>
+#include <clocale>
+
+using namespace std;
+
+int main() {
+    // Встановлення української мови для консолі
+    setlocale(LC_ALL, "Ukrainian");
+
+    int score;
+    cout << "Введіть бал студента (0-100): ";
+    cin >> score;
+
+    if (score < 0 || score > 100) {
+        cout << "Помилка: бал повинен бути в межах від 0 до 100." << endl;
+        return 0;
+    }
+
+    // Ділимо на 10, щоб отримати першу цифру для switch
+    // Наприклад: 95 / 10 = 9, 82 / 10 = 8 і т.д.
+    switch (score / 10) {
+        case 10:
+        case 9:
+            cout << "Оцінка: A (Відмінно)" << endl;
+            break;
+        case 8:
+            cout << "Оцінка: B (Дуже добре)" << endl;
+            break;
+        case 7:
+            if (score >= 75)
+                cout << "Оцінка: C (Добре)" << endl;
+            else
+                cout << "Оцінка: D (Задовільно)" << endl;
+            break;
+        case 6:
+            if (score >= 67)
+                cout << "Оцінка: D (Задовільно)" << endl;
+            else
+                cout << "Оцінка: E (Достатньо)" << endl;
+            break;
+        case 5:
+        case 4:
+        case 3:
+        case 2:
+        case 1:
+        case 0:
+            cout << "Оцінка: F (Незадовільно)" << endl;
+            break;
+        default:
+            cout << "Некоректні дані" << endl;
+    }
+
+    return 0;
+}
